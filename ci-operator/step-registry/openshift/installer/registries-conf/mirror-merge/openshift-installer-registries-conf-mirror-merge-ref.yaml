@@ -1,0 +1,22 @@
+ref:
+  as: openshift-installer-registries-conf-mirror-merge
+  from: upi-installer
+  commands: openshift-installer-registries-conf-mirror-merge-commands.sh
+  timeout: 10m0s
+  grace_period: 1m0s
+  resources:
+    requests:
+      cpu: 100m
+      memory: 300Mi
+  documentation: |-
+    Functional regression check for OCPBUGS-139144 (openshift/installer#11094).
+    The openshift-install binary from the upi-installer image renders
+    registries.conf from a synthetic install-config whose imageDigestSources
+    repeat the same source with different sourcePolicy values. The step checks
+    /etc/containers/registries.conf in bootstrap.ign (create ignition-configs)
+    and mirror/registries.conf (agent create cluster-manifests): for each
+    source there must be exactly one mirror-by-digest-only [[registry]] entry
+    that keeps both mirrors and that is blocked when any entry for the source
+    uses NeverContactSource. It needs no cluster, cloud credentials or
+    registry access. Only the fixture, the rendered registries.conf files and
+    JUnit results are saved as artifacts.
