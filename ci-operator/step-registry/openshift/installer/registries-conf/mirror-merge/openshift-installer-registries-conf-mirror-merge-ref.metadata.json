@@ -1,0 +1,17 @@
+{
+	"path": "openshift/installer/registries-conf/mirror-merge/openshift-installer-registries-conf-mirror-merge-ref.yaml",
+	"owners": {
+		"approvers": [
+			"mtulio",
+			"patrickdillon",
+			"sadasu",
+			"yunjiang29"
+		],
+		"reviewers": [
+			"mtulio",
+			"patrickdillon",
+			"sadasu",
+			"yunjiang29"
+		]
+	}
+}

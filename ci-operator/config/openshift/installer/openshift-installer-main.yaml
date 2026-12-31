@@ -217,6 +217,12 @@ tests:
     from: src
   optional: true
   timeout: 2h0m0s
+- always_run: false
+  as: registries-conf-mirror-merge
+  optional: true
+  steps:
+    test:
+    - ref: openshift-installer-registries-conf-mirror-merge
 - as: unit
   commands: |
     go test -coverprofile=/tmp/coverprofile.out ./pkg/...
